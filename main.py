@@ -14,12 +14,19 @@ EXPECTED_LEN = 109
 
 
 def main(argv):
+    # Gate: the bounty requires exactly one line, 1-140 characters.
+    # The length check below also pins the exact 109-character entry
+    # so any accidental edit to ENTRY fails loudly instead of
+    # silently submitting a different line.
     if len(ENTRY) != EXPECTED_LEN:
         print(
             "error: entry is %d characters, expected exactly %d "
             "(gate: 1-140 characters, single line)" % (len(ENTRY), EXPECTED_LEN),
             file=sys.stderr,
         )
+        return 1
+    if "\n" in ENTRY or "\r" in ENTRY:
+        print("error: entry must be a single line (no newline characters)", file=sys.stderr)
         return 1
     if not ENTRY.strip():
         print("error: entry is empty or whitespace only", file=sys.stderr)
